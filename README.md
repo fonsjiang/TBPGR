@@ -34,14 +34,14 @@ The codebase implements three modular components:
 ```text
 TBPGR/
 ├── configs/
-│   └── default.yaml              # Training, generation, and evaluation hyperparameters
+│   └── default.yaml              # Default training, generation, and evaluation configuration
 ├── data/
 │   ├── README.md                 # Expected directory layout & JSON schema for benchmarks
 │   ├── __init__.py
 │   └── datasets.py               # CUHK-PEDES / RSTPReid / ICFG-PEDES + Dummy interfaces
 ├── losses/
 │   ├── __init__.py
-│   └── reid_losses.py            # ID (ins-gamma=32), Contrastive, and Triplet losses
+│   └── reid_losses.py            # Identity, Contrastive, and Triplet losses
 ├── models/
 │   ├── __init__.py
 │   ├── generator.py              # Module A: Frozen CLIP + SD U-Net + OpenPose ControlNet
@@ -125,21 +125,6 @@ python scripts/interactive_refine.py \
   --instruction "Change the black coat to a short black leather jacket" \
   --output_dir outputs/refined_demo
 ```
-
----
-
-## Default Hyperparameters
-
-| Parameter | Value |
-| :--- | :--- |
-| Visual Backbone (Primary) | ResNet-50 + Self-Attention + PCB ($M=6$) + IBN-a |
-| Alternative Backbones | DenseNet-121, EfficientNet-B0, Swin-T |
-| Optimiser | SGD (momentum `0.9`, `lr = 0.05`, weight decay `5e-4`) |
-| Batch Size / Epochs | `32` / `60` |
-| Dropout / `ins-gamma` | `0.5` / `32` |
-| Augmentations | Random horizontal flip (`0.5`), Random Erasing (`p = 0.2`) |
-| Objectives | $\lambda_{\mathrm{id}}\mathcal{L}_{\mathrm{id}} + \lambda_{\mathrm{con}}\mathcal{L}_{\mathrm{con}} + \lambda_{\mathrm{tri}}\mathcal{L}_{\mathrm{tri}}$ |
-| Evaluation Metrics | Rank@1, Rank@5, Rank@10 (plus optional mAP) |
 
 ---
 
