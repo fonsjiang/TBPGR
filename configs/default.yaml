@@ -1,0 +1,67 @@
+# Default configuration for TBPGR
+
+seed: 42
+device: cuda
+
+data:
+  dataset: cuhk_pedes          # cuhk_pedes | rstpreid | icfg_pedes
+  data_root: /path/to/dataset
+  image_height: 384            # Standard PCB full-body aspect ratio (384x128)
+  image_width: 128
+  num_workers: 4
+  random_flip_prob: 0.5
+  random_erasing_prob: 0.2     # Zhong et al. 2020 (p = 0.2)
+
+generator:
+  sd_model_id: runwayml/stable-diffusion-v1-5
+  controlnet_id: lllyasviel/sd-controlnet-openpose
+  use_controlnet: true
+  num_inference_steps: 30
+  guidance_scale: 7.5
+  controlnet_conditioning_scale: 0.8
+  gen_height: 512
+  gen_width: 256
+  # Fine-tuning settings (frozen CLIP text encoder + VAE; trainable U-Net)
+  finetune_lr: 1.0e-5
+  finetune_batch_size: 8
+  finetune_epochs: 10
+  finetune_subset_ratio: 0.25  # Pedestrian text-image domain adaptation subset
+
+refiner:
+  openai_model: gpt-3.5-turbo  # GPT-3 / GPT-3.5 instruction rewriter
+  cross_replace_steps: 0.8     # Fraction of denoising steps preserving source cross-attention
+  self_replace_steps: 0.4      # Fraction of denoising steps preserving source self-attention
+
+reid:
+  backbone: resnet50_pcb_ibn   # resnet50_pcb_ibn | densenet | efficientnet | swin
+  pretrained: true
+  num_stripes: 6               # PCB vertical stripes M
+  part_dim: 256                # Per-stripe projected feature dimension
+  use_self_attention: true
+  use_ibn: true
+  dropout: 0.5
+  ins_gamma: 32.0              # Cosine instance-scaling factor
+
+loss:
+  lambda_id: 1.0
+  lambda_con: 0.5
+  lambda_tri: 0.5
+  triplet_margin: 0.3
+  contrastive_margin: 1.0
+
+train:
+  optimizer: sgd
+  lr: 0.05
+  backbone_lr_mult: 0.1
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  batch_size: 32
+  epochs: 60
+  lr_step_size: 40
+  lr_gamma: 0.1
+  log_interval: 20
+
+eval:
+  batch_size: 64
+  ranks: [1, 5, 10]
+  compute_map: true

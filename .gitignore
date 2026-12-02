@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.dat
+outputs/
+logs/
+wandb/
+.venv/
+venv/
+.idea/
+.vscode/
