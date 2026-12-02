@@ -6,7 +6,7 @@
 
 Official PyTorch implementation of **TBPGR** (*Text-Based Pedestrian Image Generation Guided Re-identification*) from:
 
-> F. Jiang, S. Yang, M. W. Jones, and L. Zhang, *"From attributes to natural language: A survey and foresight on text-based person re-identification,"* **Information Fusion**, vol. 118, art. 102879, 2025.
+> F. Jiang, S. Yang, M. W. Jones, and L. Zhang, *"From attributes to natural language: A survey and foresight on text-based person re-identification,"* **Information Fusion**, vol. 118, art. 102879, 2025, doi: [10.1016/j.inffus.2024.102879](https://doi.org/10.1016/j.inffus.2024.102879).
 
 <p align="center">
   <img width="1404" alt="image gene person Re-ID" src="https://github.com/user-attachments/assets/5d0841de-c3e5-432f-9cc1-f695e7d7d614">
@@ -18,7 +18,9 @@ Official PyTorch implementation of **TBPGR** (*Text-Based Pedestrian Image Gener
 
 TBPGR reformulates cross-modal text-based person re-identification into an inspectable, generation-guided visual retrieval pipeline:
 
-$$\text{Text query } t \xrightarrow{\text{Synthesise \& Refine}} \text{Synthetic visual query } \hat{x}^r \xrightarrow{\text{Visual Re-ID}} \text{Gallery ranking}$$
+$$
+\text{Text query } t \xrightarrow{\text{Synthesise and Refine}} \text{Synthetic visual query } \hat{x}^{r} \xrightarrow{\text{Visual Re-ID}} \text{Gallery ranking}
+$$
 
 The codebase implements three modular components:
 1. **Module A — Text-Conditioned & Pose-Guided Pedestrian Generation** (`models/generator.py`, `scripts/finetune_sd.py`, `scripts/generate_queries.py`): Frozen CLIP text encoder + Stable Diffusion cross-attention U-Net (off-the-shelf or pedestrian-domain fine-tuned) + OpenPose ControlNet using an identity-independent canonical full-body standing-pose template at inference time to prevent pose leakage.
@@ -148,10 +150,12 @@ If you find this repository helpful in your research, please cite:
 ```bibtex
 @article{jiang2025attributes,
   title={From attributes to natural language: A survey and foresight on text-based person re-identification},
-  author={Jiang, Fanzhi and Yang, Shangming and Jones, Mark W. and Zhang, Lin},
+  author={Jiang, Fanzhi and Yang, Su and Jones, Mark W. and Zhang, Liumei},
   journal={Information Fusion},
   volume={118},
   pages={102879},
-  year={2025}
+  year={2025},
+  publisher={Elsevier},
+  doi={10.1016/j.inffus.2024.102879}
 }
 ```
